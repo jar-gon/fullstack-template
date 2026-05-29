@@ -1,0 +1,30 @@
+## OS
+.DS_Store
+.idea
+.editorconfig
+pnpm-lock.yaml
+.npmrc
+
+## Ignored suffix
+*.log
+*.md
+*.svg
+*.png
+*.ico
+*.sh
+*ignore
+
+## Local
+.husky
+
+## Built-files
+.cache
+.vscode
+dist
+apps/*/dist
+apps/*/src/assets
+
+## Generated declaration files
+apps/*/src/types/auto-imports.d.ts
+apps/*/src/types/components.d.ts
+apps/*/src/types/typed-router.d.ts

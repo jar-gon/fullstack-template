@@ -1,0 +1,81 @@
+{
+  "name": "fullstack-template",
+  "version": "0.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "yarn build:shared && concurrently \"yarn dev:web\" \"yarn dev:mobile\" \"yarn dev:server\"",
+    "dev:web": "yarn workspace web dev",
+    "dev:mobile": "yarn workspace mobile dev",
+    "dev:server": "yarn workspace server start:dev",
+    "build": "yarn build:packages && yarn build:web && yarn build:mobile && yarn build:server",
+    "build:packages": "yarn build:shared && yarn build:frontend-shared",
+    "build:shared": "yarn workspace @fullstack-template/shared build",
+    "build:frontend-shared": "yarn workspace @fullstack-template/frontend-shared build",
+    "build:web": "yarn workspace web build",
+    "build:mobile": "yarn workspace mobile build",
+    "build:server": "yarn workspace server build",
+    "lint": "yarn lint:web && yarn lint:mobile && yarn lint:server",
+    "lint:web": "yarn workspace web lint",
+    "lint:mobile": "yarn workspace mobile lint",
+    "lint:server": "yarn workspace server lint",
+    "typecheck": "yarn workspace @fullstack-template/shared typecheck && yarn workspace @fullstack-template/frontend-shared typecheck && yarn workspace web typecheck && yarn workspace mobile typecheck && yarn typecheck:server",
+    "typecheck:server": "yarn workspace server tsc -p tsconfig.build.json --noEmit",
+    "commitlint": "commitlint",
+    "lint-staged": "lint-staged --no-revert",
+    "prepare": "husky",
+    "seed:admin": "yarn workspace server seed:admin"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^21.0.2",
+    "@commitlint/config-conventional": "^21.0.2",
+    "concurrently": "^10.0.3",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.0.7",
+    "prettier": "^3.8.4"
+  },
+  "resolutions": {
+    "typescript": "6.0.3"
+  },
+  "lint-staged": {
+    "apps/web/**/*.{js,cjs,mjs,ts,tsx}": [
+      "yarn workspace web eslint --fix --max-warnings 0 --no-warn-ignored",
+      "prettier --write"
+    ],
+    "apps/web/**/*.vue": [
+      "yarn workspace web eslint --fix --max-warnings 0 --no-warn-ignored",
+      "yarn workspace web stylelint --fix --allow-empty-input",
+      "prettier --write"
+    ],
+    "apps/web/src/**/*.{css,sass,scss}": [
+      "yarn workspace web stylelint --fix --allow-empty-input",
+      "prettier --write"
+    ],
+    "apps/mobile/**/*.{js,cjs,mjs,ts,tsx}": [
+      "yarn workspace mobile eslint --fix --max-warnings 0 --no-warn-ignored",
+      "prettier --write"
+    ],
+    "apps/mobile/**/*.vue": [
+      "yarn workspace mobile eslint --fix --max-warnings 0 --no-warn-ignored",
+      "yarn workspace mobile stylelint --fix --allow-empty-input",
+      "prettier --write"
+    ],
+    "apps/mobile/src/**/*.{css,sass,scss}": [
+      "yarn workspace mobile stylelint --fix --allow-empty-input",
+      "prettier --write"
+    ],
+    "apps/server/**/*.ts": [
+      "yarn workspace server eslint --fix",
+      "prettier --write"
+    ],
+    "packages/**/*.{js,cjs,mjs,ts,tsx}": [
+      "prettier --write"
+    ],
+    "*.{json,jsonc,md,yml,yaml,html,ts}": [
+      "prettier --write"
+    ]
+  }
+}

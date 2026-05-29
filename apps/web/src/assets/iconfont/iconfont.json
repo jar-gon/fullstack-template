@@ -1,0 +1,23 @@
+{
+  "id": "3504051",
+  "name": "sanke-base",
+  "font_family": "iconfont",
+  "css_prefix_text": "icon-",
+  "description": "三科基础系统",
+  "glyphs": [
+    {
+      "icon_id": "15904311",
+      "name": "down",
+      "font_class": "down",
+      "unicode": "e60a",
+      "unicode_decimal": 58890
+    },
+    {
+      "icon_id": "4767012",
+      "name": "left",
+      "font_class": "left",
+      "unicode": "e7eb",
+      "unicode_decimal": 59371
+    }
+  ]
+}

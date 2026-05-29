@@ -1,0 +1,16 @@
+{
+  "globals": {
+    "computed": "readonly",
+    "onMounted": "readonly",
+    "reactive": "readonly",
+    "ref": "readonly",
+    "shallowRef": "readonly",
+    "showToast": "readonly",
+    "toRef": "readonly",
+    "useAttrs": "readonly",
+    "useSlots": "readonly",
+    "useTemplateRef": "readonly",
+    "watch": "readonly",
+    "watchEffect": "readonly"
+  }
+}

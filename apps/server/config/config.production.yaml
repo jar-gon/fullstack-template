@@ -1,0 +1,8 @@
+mongodb:
+  uri: 'mongodb://localhost:27017/fullstack-template'
+
+cookie:
+  httpOnly: true
+  secure: true
+  domain: null
+  maxAge: 86400000
